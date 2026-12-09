@@ -10,44 +10,72 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
 <style>
 @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
-:root{--preto:#050102;--vermelho:#8b1220;--claro:#d66a6a;--texto:#f7e6e6;--borda:rgba(200,60,70,.38);color-scheme:dark}
+:root{--preto:#050102;--claro:#d66a6a;--texto:#f7e6e6;--borda:rgba(200,60,70,.38);color-scheme:dark}
 *{box-sizing:border-box;margin:0}
 html,body{min-height:100%}
 body{background:var(--preto);color:var(--texto);font-family:"Outfit",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
   display:flex;justify-content:center;align-items:flex-start;padding:48px 18px;overflow-x:hidden}
+.fixo{position:fixed;pointer-events:none}
 
-/* ===== FUNDO ===== */
-#fundo{position:fixed;inset:0;z-index:-4;background:
-  radial-gradient(ellipse at 50% 28%,rgba(120,14,28,.22),transparent 60%),
-  linear-gradient(#050102,#0b0306 60%,#16050a)}
+/* ===== CÉU / CENÁRIO (tudo estático ou só transform/opacity = leve) ===== */
+#fundo{inset:0;z-index:-6;background:
+  radial-gradient(ellipse 70% 50% at 78% 14%,rgba(150,20,36,.38),transparent 70%),
+  radial-gradient(ellipse 90% 40% at 50% 100%,rgba(120,12,26,.5),transparent 70%),
+  linear-gradient(#030001,#0a0205 45%,#1c060c 100%)}
 #fundo.foto{background:#050102 center/cover no-repeat}
 #fundo.foto::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55)}
-#vinheta{position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(2,0,1,.78) 100%)}
+.est{inset:0;width:100%;height:100%;z-index:-5}
+#est2{animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.15}to{opacity:1}}
+#lua{top:7%;right:12%;width:clamp(86px,13vw,165px);aspect-ratio:1;border-radius:50%;z-index:-5;
+  background:
+    radial-gradient(circle at 30% 30%,rgba(255,200,190,.55),transparent 38%),
+    radial-gradient(circle at 66% 62%,rgba(90,6,16,.55) 0 9%,transparent 10%),
+    radial-gradient(circle at 40% 72%,rgba(90,6,16,.45) 0 6%,transparent 7%),
+    radial-gradient(circle at 70% 28%,rgba(90,6,16,.4) 0 5%,transparent 6%),
+    radial-gradient(circle at 38% 35%,#ff7d78,#d4263a 48%,#6d0c19 85%);
+  box-shadow:0 0 50px 12px rgba(220,38,52,.4),0 0 140px 50px rgba(150,18,34,.28)}
+#halo{top:calc(7% - 18vw);right:calc(12% - 18vw);width:clamp(260px,42vw,520px);aspect-ratio:1;z-index:-6;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,60,75,.28),transparent 68%);animation:pulsa 6s ease-in-out infinite}
+@keyframes pulsa{0%,100%{opacity:.55;transform:scale(.95)}50%{opacity:1;transform:scale(1.05)}}
+.nuv{z-index:-5;height:clamp(14px,3vw,34px);border-radius:50%;background:radial-gradient(ellipse,rgba(6,1,3,.9),transparent 72%)}
+#n1{top:calc(7% + 5vw);width:clamp(180px,30vw,420px);left:55%;animation:passa 60s linear infinite}
+#n2{top:calc(7% + 9vw);width:clamp(140px,22vw,300px);left:70%;animation:passa 85s linear -30s infinite}
+@keyframes passa{from{transform:translateX(-60vw)}to{transform:translateX(60vw)}}
+#cometa{top:12%;left:-10%;width:120px;height:2px;z-index:-5;opacity:0;
+  background:linear-gradient(90deg,transparent,#ffd9d9);transform:rotate(18deg);animation:cometa 11s ease-in infinite 3s}
+@keyframes cometa{0%{opacity:0;transform:translate(0,0) rotate(18deg)}3%{opacity:1}12%{opacity:0;transform:translate(70vw,26vw) rotate(18deg)}100%{opacity:0}}
+#campo{inset:0;width:100%;height:100%;z-index:-4}
+#nevoa{left:0;bottom:0;width:200%;height:42%;z-index:-3;
+  background:radial-gradient(ellipse 38% 55% at 25% 85%,rgba(130,14,28,.34),transparent 70%),
+             radial-gradient(ellipse 34% 45% at 75% 100%,rgba(90,8,20,.38),transparent 70%);
+  background-size:50% 100%;background-repeat:repeat-x;animation:deriva 55s linear infinite}
+@keyframes deriva{to{transform:translateX(-50%)}}
+#vinheta{inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(2,0,1,.7) 100%)}
 
-/* ===== LÍRIOS (desenhados 1x em canvas, nas bordas) ===== */
-#lirios{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
-#lirios canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;animation:aparece 2.2s ease .2s forwards}
-#lf{animation-delay:.1s!important}
+/* ===== LÍRIOS ===== */
+.lil{z-index:-2;opacity:0;animation:aparece 2s ease forwards;will-change:transform}
 @keyframes aparece{to{opacity:1}}
-@keyframes vento{from{transform:rotate(-.35deg) scale(1.03)}to{transform:rotate(.4deg) scale(1.03)}}
-#fx{position:fixed;inset:0;z-index:5;pointer-events:none}
+#base{left:0;bottom:0;width:100%;height:44%;animation-delay:.3s}
+#sl{left:0;top:0;width:46vw;height:100%;transform-origin:30% 100%;animation:aparece 2s ease .5s forwards,vento 7s ease-in-out infinite alternate}
+#sr{right:0;top:0;width:46vw;height:100%;transform-origin:70% 100%;animation:aparece 2s ease .7s forwards,vento 8.5s ease-in-out -3s infinite alternate-reverse}
+@keyframes vento{from{transform:rotate(-.9deg)}to{transform:rotate(1deg)}}
+#brilho{left:0;right:0;bottom:0;height:34%;z-index:-3;background:radial-gradient(ellipse 60% 70% at 50% 100%,rgba(220,38,52,.3),transparent 70%);animation:pulsa 5s ease-in-out infinite}
+#fx{inset:0;z-index:6}
 
 /* ===== CARTÃO ===== */
 main{position:relative;width:100%;max-width:440px;text-align:center;padding:38px 24px 28px;
-  background:rgba(20,4,8,.62);border:1px solid rgba(200,60,70,.18);border-radius:26px;
+  background:rgba(18,3,7,.6);border:1px solid rgba(200,60,70,.18);border-radius:26px;
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-  box-shadow:0 0 60px rgba(139,18,32,.28);animation:entra .8s cubic-bezier(.2,.8,.2,1) backwards}
+  box-shadow:0 0 60px rgba(139,18,32,.3);animation:entra .8s cubic-bezier(.2,.8,.2,1) backwards}
 main::before{content:"";position:absolute;inset:-1px;border-radius:27px;padding:2px;pointer-events:none;
   background:conic-gradient(from var(--ang),#8b1220,#ffd9d9,#d4263a,#4a0a12,#b3222f,#8b1220);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
   animation:giro 7s linear infinite}
 @keyframes giro{to{--ang:360deg}}
 @keyframes entra{from{opacity:0;transform:translateY(28px) scale(.97)}}
-
 .avatar{position:relative;width:96px;height:96px;margin:0 auto 24px;border-radius:20px;display:block;object-fit:cover;
-  border:2px solid var(--claro);background:linear-gradient(145deg,#b3222f,#4a0a12);
-  box-shadow:0 0 28px rgba(178,34,48,.7)}
+  border:2px solid var(--claro);background:linear-gradient(145deg,#b3222f,#4a0a12);box-shadow:0 0 28px rgba(178,34,48,.7)}
 h1{font:700 2.1rem "Pixelify Sans",monospace;letter-spacing:.02em;
   background:linear-gradient(90deg,#fff,#d66a6a,#b3222f,#ff8a8a,#fff);background-size:200% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:fluxo 6s linear infinite}
@@ -56,15 +84,15 @@ h1{font:700 2.1rem "Pixelify Sans",monospace;letter-spacing:.02em;
 .cursor{display:inline-block;width:2px;height:1.1em;margin-left:3px;vertical-align:-.15em;background:#f0b4b4;animation:pisca 1s steps(1) infinite}
 @keyframes pisca{50%{opacity:0}}
 
-/* ===== ARANHA (silhueta) ===== */
-.orna{display:flex;align-items:center;gap:10px;margin:-6px 0 16px}
+/* aranha descendo no fio */
+.orna{position:relative;display:flex;align-items:center;gap:10px;margin:-6px 0 16px}
 .orna i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(214,106,106,.6))}
 .orna i:last-child{transform:scaleX(-1)}
 .orna svg{display:block;width:46px;height:auto;fill:#0a0305;stroke:rgba(216,36,58,.9);stroke-width:1.1;stroke-linejoin:round;
-  filter:drop-shadow(0 0 3px rgba(255,40,60,.55));transform-origin:50% 50%;animation:balanca 5s ease-in-out infinite}
-@keyframes balanca{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+  filter:drop-shadow(0 0 3px rgba(255,40,60,.55));transform-origin:50% 20%;animation:balanca 5s ease-in-out infinite}
+@keyframes balanca{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
 
-/* ===== BOTÕES ===== */
+/* botões */
 .links{list-style:none;padding:0;display:grid;gap:14px}
 .links li{animation:sobe .65s cubic-bezier(.2,.8,.2,1) var(--d) backwards}
 .links li:nth-child(1){--d:.35s}.links li:nth-child(2){--d:.45s}.links li:nth-child(3){--d:.55s}.links li:nth-child(4){--d:.65s}
@@ -72,7 +100,12 @@ h1{font:700 2.1rem "Pixelify Sans",monospace;letter-spacing:.02em;
 .links a{position:relative;display:block;overflow:hidden;padding:15px 20px;border-radius:14px;color:var(--texto);text-decoration:none;
   font-weight:600;font-size:1.05rem;background:rgba(70,10,18,.45);border:1px solid var(--borda);
   transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}
+.links a::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;pointer-events:none;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.28),transparent);transform:translateX(-170%) skewX(-20deg)}
+.links a.principal::after{animation:brilha 5s ease-in-out 1.2s infinite}
+@keyframes brilha{0%,55%{transform:translateX(-170%) skewX(-20deg)}100%{transform:translateX(400%) skewX(-20deg)}}
 .links a:hover,.links a:focus-visible{transform:translateY(-3px);background:rgba(139,18,32,.62);border-color:#f0b4b4;box-shadow:0 6px 26px rgba(178,34,48,.55)}
+.links a:hover::after{animation:brilha 1s ease-in-out infinite}
 .links a:active{transform:scale(.97)}
 .links a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .links a.principal{border-color:#f0b4b4;background:linear-gradient(120deg,#6e0f1a,#b3222f,#d4263a,#6e0f1a);background-size:200% 100%;animation:fluxo 6s linear infinite}
@@ -81,43 +114,41 @@ h1{font:700 2.1rem "Pixelify Sans",monospace;letter-spacing:.02em;
 @keyframes onda{to{transform:translate(-50%,-50%) scale(22);opacity:0}}
 footer{margin-top:28px;font-size:.82rem;color:var(--claro);opacity:.6}
 
-/* ===== DESKTOP: movimento suave nos lírios ===== */
-@media (hover:hover) and (pointer:fine){
-  #lirios canvas{transform-origin:50% 100%}
-  #lf{animation:aparece 2.2s ease .1s forwards,vento 13s ease-in-out infinite alternate}
-  #ln{animation:aparece 2.2s ease .5s forwards,vento 9s ease-in-out infinite alternate}
-}
-
-/* ===== CELULAR: leve e fluido (sem blur, sem animação contínua pesada) ===== */
+/* ===== CELULAR: mesma cena, sem blur/filtros pesados ===== */
 @media (pointer:coarse){
-  body{padding:34px 14px}
-  main{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(14,3,6,.74);box-shadow:0 0 30px rgba(139,18,32,.3)}
+  body{padding:34px 22px}
+  main{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(14,3,6,.8);box-shadow:0 0 30px rgba(139,18,32,.3)}
   main::before{animation:none;background:linear-gradient(135deg,#8b1220,#ffd9d9 45%,#4a0a12 70%,#b3222f)}
   h1{animation:none;background-position:30% 0}
   .links a.principal{animation:none}
-  .orna svg{animation:none;filter:none}
-  .links a{transition:none}
-  .links a:hover{transform:none;box-shadow:none}
-  #fx{display:none}
+  .links a{transition:none}.links a:hover{transform:none;box-shadow:none}
+  .orna svg{filter:none}
+  #lua{top:3%;right:-4%}#halo{top:-14%;right:-26%}
+  #sl,#sr{z-index:3;width:30vw}
+  #n2,#cometa{display:none}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#lirios canvas{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.lil{opacity:1}}
 </style>
 </head>
 <body>
-<div id="fundo"></div>
-<div id="lirios" aria-hidden="true"><canvas id="lf"></canvas><canvas id="ln"></canvas></div>
-<div id="vinheta"></div>
-<canvas id="fx"></canvas>
+<div id="fundo" class="fixo"></div>
+<canvas id="est1" class="fixo est"></canvas><canvas id="est2" class="fixo est"></canvas>
+<div id="halo" class="fixo"></div><div id="lua" class="fixo"></div>
+<div id="n1" class="fixo nuv"></div><div id="n2" class="fixo nuv"></div><div id="cometa" class="fixo"></div>
+<canvas id="campo" class="fixo"></canvas>
+<div id="brilho" class="fixo"></div><div id="nevoa" class="fixo"></div>
+<canvas id="base" class="fixo lil"></canvas>
+<canvas id="sl" class="fixo lil"></canvas><canvas id="sr" class="fixo lil"></canvas>
+<div id="vinheta" class="fixo"></div>
+<canvas id="fx" class="fixo"></canvas>
 
 <main>
   <img class="avatar" src="nya.png" alt="Nya" width="96" height="96" decoding="async" fetchpriority="high">
   <h1>Nya</h1>
   <p class="bio"><span id="txt">Jogando e batendo papo com vocês.</span><span class="cursor"></span></p>
-
   <div class="orna" aria-hidden="true"><i></i>
     <svg viewBox="-3 -3 109 124" xmlns="http://www.w3.org/2000/svg"><path d="M36.2,0.2 35.2,1.2 35.5,2.0 45.0,11.5 45.0,13.2 47.0,17.5 47.0,20.2 48.0,21.5 48.0,24.2 49.0,25.5 49.0,27.2 51.0,31.5 51.0,34.2 52.0,35.5 52.0,40.2 50.5,41.0 45.8,36.2 44.8,34.2 41.2,31.0 39.2,30.0 34.5,30.0 30.2,33.0 25.5,35.0 24.0,36.5 24.5,37.8 26.2,37.8 27.5,36.8 30.2,36.8 33.5,34.8 38.2,33.8 41.0,36.5 44.0,42.2 47.0,45.5 47.8,47.5 45.5,48.0 38.2,44.0 36.5,44.0 35.2,43.0 30.5,43.0 29.2,44.0 27.5,44.0 16.2,52.0 13.0,55.2 12.0,57.2 6.0,62.5 6.5,63.8 12.2,60.8 16.5,56.8 22.2,53.8 24.5,51.8 28.2,49.8 29.5,47.8 31.2,47.0 32.5,47.8 34.2,47.8 35.5,48.8 37.2,48.8 39.8,50.2 39.2,51.0 37.5,51.0 29.5,55.0 24.0,60.2 22.0,64.2 19.5,67.0 15.5,69.0 11.0,73.2 0.0,88.5 0.0,90.2 1.0,90.2 4.5,87.8 8.8,83.5 10.8,80.2 18.2,72.8 24.5,68.8 27.8,65.2 28.8,62.5 30.5,60.8 32.2,60.8 36.2,58.0 37.0,58.5 37.0,62.2 36.0,63.5 36.0,67.2 35.0,68.5 35.0,76.2 32.0,81.5 32.0,85.2 31.0,86.5 31.2,87.8 32.2,88.5 33.8,87.5 35.8,84.2 35.8,81.5 36.8,80.2 36.8,76.5 38.8,73.2 38.8,71.5 39.8,70.2 39.8,67.5 40.8,66.2 40.8,62.5 43.5,58.8 47.2,58.8 48.0,59.5 48.0,61.2 49.0,63.2 52.5,65.8 56.2,65.8 61.2,62.8 64.0,65.5 64.0,69.2 60.0,76.5 60.0,79.2 59.0,80.5 59.0,83.2 55.0,90.5 55.0,95.2 56.2,95.8 57.8,94.2 59.8,90.2 59.8,87.5 60.8,86.2 60.8,84.5 63.8,80.2 66.8,74.2 66.8,72.5 67.8,70.5 69.5,68.8 70.2,68.8 71.0,69.5 71.0,72.2 74.0,76.5 73.0,78.5 73.0,85.2 75.0,88.5 75.0,90.2 77.0,94.5 77.0,99.2 78.0,100.5 78.0,114.2 79.5,117.5 80.8,116.2 80.8,108.5 81.8,107.2 81.8,102.5 80.8,101.2 80.8,91.5 77.8,85.2 77.8,82.5 78.8,81.2 78.8,75.5 77.8,74.2 77.8,72.5 76.8,71.2 76.8,69.5 75.8,68.2 75.8,66.5 74.8,64.5 71.0,60.2 72.2,59.8 75.5,61.8 77.2,61.8 79.2,62.8 82.0,65.5 82.0,69.2 83.0,70.5 83.0,72.2 86.0,77.5 86.0,79.2 87.0,80.5 87.0,83.2 88.0,84.5 88.0,87.2 90.0,91.2 91.2,91.8 91.8,89.5 89.8,85.2 89.8,76.5 88.8,75.2 88.8,72.5 87.8,71.2 86.8,66.5 83.8,61.2 80.2,58.0 78.2,57.0 76.5,57.0 75.2,56.0 71.5,56.0 70.2,55.0 68.5,55.0 67.8,53.5 69.5,51.8 72.2,51.8 79.5,47.8 81.2,47.8 82.5,47.0 86.0,50.2 88.0,54.2 91.2,57.8 93.2,58.8 93.8,57.5 90.8,53.2 90.8,51.5 89.8,50.2 89.8,48.5 88.8,46.5 86.2,44.0 78.5,44.0 77.2,45.0 74.5,45.0 73.2,46.0 70.5,46.0 69.5,46.8 68.0,45.2 68.8,43.5 71.5,41.8 79.8,33.5 81.8,30.2 85.5,26.8 87.5,25.8 97.2,25.8 100.5,23.8 102.2,22.0 102.8,20.5 99.5,21.0 98.2,22.0 85.5,22.0 82.2,24.0 78.0,28.5 77.5,30.0 74.5,32.5 74.8,30.5 75.8,29.2 75.8,21.5 72.5,17.0 66.2,14.0 63.5,14.0 62.2,15.0 60.5,15.0 57.2,17.0 55.0,19.5 55.0,21.2 54.0,22.5 54.0,25.2 53.2,25.8 51.8,24.2 51.8,15.5 50.8,13.5 47.8,10.2 46.8,8.2 42.5,4.0Z"/></svg>
   <i></i></div>
-
   <ul class="links">
     <li><a class="principal" href="https://livepix.gg/lnya" target="_blank" rel="noopener noreferrer">LivePix</a></li>
     <li><a href="https://discord.gg/pqHXP2pZS3" target="_blank" rel="noopener noreferrer">Discord</a></li>
@@ -130,16 +161,17 @@ footer{margin-top:28px;font-size:.82rem;color:var(--claro);opacity:.6}
 <script>
 const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const toque=matchMedia('(pointer:coarse)').matches;
+const TAU=6.2832;
+const $=id=>document.getElementById(id);
+const rng=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 
 /* ===== FRASES ===== */
 const frases=['Jogando e batendo papo com vocês.','Buscando trazer sorrisos.','Entra no Discord para acompanhar tudo.'];
 (function(){
-  const el=document.getElementById('txt');
-  if(calmo){el.textContent=frases[0];return}
+  const el=$('txt');if(calmo){el.textContent=frases[0];return}
   let f=0,i=0,ap=false;
   (function passo(){
-    const fr=frases[f];el.textContent=fr.slice(0,i);
-    let t=ap?28:60;
+    const fr=frases[f];el.textContent=fr.slice(0,i);let t=ap?28:60;
     if(!ap&&i===fr.length){ap=true;t=1900}
     else if(ap&&i===0){ap=false;f=(f+1)%frases.length;t=450}
     else i+=ap?-1:1;
@@ -147,9 +179,7 @@ const frases=['Jogando e batendo papo com vocês.','Buscando trazer sorrisos.','
   })();
 })();
 
-/* ===== LÍRIO-ARANHA (estilo referência: pétalas finas enroladas + estames longos, brilho vermelho) =====
-   Tudo é desenhado UMA vez em canvas; depois só fica parado (ou com um balanço leve no PC). */
-const TAU=6.2832;
+/* ===== LÍRIO-ARANHA (desenhado 1x; depois só fica parado) ===== */
 function petala(c,L,W,curl,ph){
   const N=14,up=[],lo=[];
   for(let i=0;i<=N;i++){
@@ -162,89 +192,121 @@ function petala(c,L,W,curl,ph){
   for(let i=N;i>=0;i--)c.lineTo(lo[i][0],lo[i][1]);
   c.closePath();
   const g=c.createLinearGradient(0,0,L,-curl);
-  g.addColorStop(0,'#2a0208');g.addColorStop(.45,'#a80f24');g.addColorStop(1,'#ff3a4e');
+  g.addColorStop(0,'#1f0206');g.addColorStop(.5,'#8e0c20');g.addColorStop(1,'#e8283e');
   c.fillStyle=g;c.fill();
   c.beginPath();c.moveTo(0,0);
   for(let i=1;i<=N;i++){const t=i/N;c.lineTo(L*t,-curl*t*t)}
-  c.strokeStyle='rgba(255,120,130,.35)';c.lineWidth=Math.max(.5,W*.16);c.stroke();
+  c.strokeStyle='rgba(255,110,120,.28)';c.lineWidth=Math.max(.5,W*.16);c.stroke();
 }
-function flor(c,x,y,L,r,mini){
+function flor(c,x,y,L,r,np,ns){
   c.save();c.translate(x,y);c.rotate((r()-.5)*.8);c.scale(1,.7+r()*.25);
-  const b0=r()*TAU,np=mini?7:9;
-  for(let i=0;i<np;i++){                // pétalas finas, bem enroladas
+  const b0=r()*TAU;
+  for(let i=0;i<np;i++){
     c.save();c.rotate(b0+i*TAU/np+(r()-.5)*.35);
-    petala(c,L*(.8+r()*.35),L*.075,(r()<.5?-1:1)*L*(.35+r()*.6),r()*6.28);
-    c.restore();
+    petala(c,L*(.8+r()*.35),L*.075,(r()<.5?-1:1)*L*(.35+r()*.6),r()*6.28);c.restore();
   }
   const lw=Math.max(L*.014,.7);
-  const ns=mini?7:12;
-  for(let i=0;i<ns;i++){                // estames longos e curvos (as "pernas")
+  for(let i=0;i<ns;i++){
     const a=b0+(i+.5)*TAU/ns+(r()-.5)*.5,Ls=L*(1.3+r()*.75),dx=Math.cos(a),dy=Math.sin(a),sg=r()<.5?-1:1;
     const ex=dx*Ls,ey=dy*Ls-Ls*.18;
     c.beginPath();c.moveTo(0,0);
     c.quadraticCurveTo(dx*Ls*.5-dy*Ls*.3*sg,dy*Ls*.5+dx*Ls*.3*sg-Ls*.3,ex,ey);
-    c.strokeStyle='rgba(235,40,60,.9)';c.lineWidth=lw;c.lineCap='round';c.stroke();
-    c.beginPath();c.arc(ex,ey,lw*1.5,0,TAU);c.fillStyle='#ff7d8a';c.fill();
+    c.strokeStyle='rgba(215,32,52,.9)';c.lineWidth=lw;c.lineCap='round';c.stroke();
+    c.beginPath();c.arc(ex,ey,lw*1.6,0,TAU);c.fillStyle='#ff6a7a';c.fill();
   }
   c.beginPath();c.arc(0,0,L*.07,0,TAU);c.fillStyle='#220307';c.fill();
   c.restore();
 }
-(function(){
-  const cfg=[
-    {id:'lf',res:.35,n:[16,10],esc:[.55,.9],op:.55,glow:0,seed:7},    // fundo: borrado (baixa resolução)
-    {id:'ln',res:1,  n:[17,9], esc:[.8,1.35],op:1, glow:1,seed:19}    // frente: nítido
-  ];
-  function pos(r,W,H,k){ // posições só nas BORDAS: base, esquerda e direita
-    const o=r();
-    if(o<.5)return[r()*W,H*(.84+r()*.2)];
-    const lado=r()<.5?0:1,dx=r()*(W>700?W*.2:W*.12);
-    return[lado?W-dx:dx,H*((W>700?.45:.08)+r()*(W>700?.6:.95))];
-  }
-  function desenha(){
-    const W=innerWidth,H=innerHeight,u=Math.max(430,Math.min(W,H*1.1,900));
-    const dpr=Math.min(devicePixelRatio||1,toque?1.5:2);
-    cfg.forEach(L=>{
-      const cv=document.getElementById(L.id),sc=L.res>=1?dpr:L.res;
-      cv.width=Math.max(1,Math.round(W*sc));cv.height=Math.max(1,Math.round(H*sc));
-      const c=cv.getContext('2d');c.setTransform(sc,0,0,sc,0,0);c.clearRect(0,0,W,H);
-      let seed=L.seed;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
-      const n=toque?L.n[1]:L.n[0],lst=[];
-      for(let i=0;i<n;i++){const p=pos(r,W,H);lst.push({x:p[0],y:p[1],e:L.esc[0]+r()*(L.esc[1]-L.esc[0])})}
-      lst.sort((a,b)=>a.y-b.y);
-      c.globalAlpha=L.op;
-      lst.forEach(o=>{
-        const Lp=u*.1*o.e;
-        c.shadowBlur=0;c.beginPath();c.moveTo(o.x+(r()-.5)*30,H+30);
-        c.quadraticCurveTo(o.x,(H+o.y)/2,o.x,o.y);
-        c.strokeStyle='#2a0a10';c.lineWidth=Math.max(1.5,Lp*.03);c.stroke();
-        if(L.glow){c.shadowColor='rgba(255,30,55,.6)';c.shadowBlur=Lp*.28}
-        flor(c,o.x,o.y,Lp,r,toque);
-      });
-      c.shadowBlur=0;
-    });
-  }
-  requestAnimationFrame(()=>setTimeout(desenha,0));
-  let lw=innerWidth,lh=innerHeight,tm;
-  addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(()=>{
-    if(innerWidth!==lw||Math.abs(innerHeight-lh)>160){lw=innerWidth;lh=innerHeight;desenha()}},250)});
-})();
+function prepara(id,w,h,sc){
+  const cv=$(id);cv.width=Math.max(1,Math.round(w*sc));cv.height=Math.max(1,Math.round(h*sc));
+  const c=cv.getContext('2d');c.setTransform(sc,0,0,sc,0,0);c.clearRect(0,0,w,h);return c;
+}
+function haste(c,x,y,H,r,lw){
+  c.shadowBlur=0;c.beginPath();c.moveTo(x+(r()-.5)*40,H+20);
+  c.quadraticCurveTo(x+(r()-.5)*30,(H+y)/2,x,y);c.strokeStyle='#2c0a11';c.lineWidth=lw;c.lineCap='round';c.stroke();
+}
+function desenhaTudo(){
+  const W=innerWidth,H=innerHeight,u=Math.max(430,Math.min(W,H*1.1,900));
+  const dpr=Math.min(devicePixelRatio||1,toque?1.5:2);
+  const np=toque?9:11,ns=toque?10:14;
 
-/* ===== PARTÍCULAS (só PC) + clique ===== */
-if(!toque){(function(){
-  const c=document.getElementById('fx'),x=c.getContext('2d');let w,h;
+  /* estrelas: 1 camada fixa + 1 que pisca */
+  [['est1',toque?55:110,5],['est2',toque?25:50,9]].forEach(([id,n,sd])=>{
+    const c=prepara(id,W,H,1),r=rng(sd);
+    for(let i=0;i<n;i++){
+      const y=r()*H*.6;c.fillStyle='rgba(255,'+(200+r()*40|0)+','+(200+r()*40|0)+','+(.3+r()*.6)+')';
+      const s=r()<.12?2:1;c.fillRect(r()*W|0,y|0,s,s);
+    }
+  });
+
+  /* campo de lírios distante (silhuetas escuras, baixa resolução = borrado de graça) */
+  {const sc=.4,c=prepara('campo',W,H,sc),r=rng(31),n=toque?14:26;c.globalAlpha=.5;
+   for(let i=0;i<n;i++){
+     const x=r()*W,y=H*(.66+r()*.2),Lp=u*.06*(.7+r()*.6);
+     haste(c,x,y,H,r,Math.max(1.5,Lp*.04));flor(c,x,y,Lp,r,8,8);
+   }}
+
+  /* base: touceira baixa embaixo, atrás do cartão */
+  {const h=H*.44,c=prepara('base',W,h,dpr*.8),r=rng(77),n=toque?9:16;
+   const l=[];for(let i=0;i<n;i++)l.push({x:r()*W,y:h*(.55+r()*.5),e:.6+r()*.7});
+   l.sort((a,b)=>a.y-b.y);
+   l.forEach(o=>{const Lp=u*.1*o.e;haste(c,o.x,o.y,h,r,Math.max(1.5,Lp*.03));
+     c.shadowColor='rgba(255,30,55,.55)';c.shadowBlur=Lp*.25;flor(c,o.x,o.y,Lp,r,np,ns);c.shadowBlur=0});}
+
+  /* laterais: GRANDES, altas, com destaque */
+  [['sl',101],['sr',202]].forEach(([id,sd])=>{
+    const w=W*(toque?.3:.42),c=prepara(id,w,H,dpr),r=rng(sd),n=toque?4:5,l=[];
+    for(let i=0;i<n;i++){
+      const e=(toque?.55:.75)+r()*(toque?.55:.6);
+      const Lp=u*(toque?.105:.12)*e,reach=Lp*2.1;
+      const lado=id==='sl';
+      const rx=Math.min(w*(toque?.4:.55),w-reach), minx=Math.max(Lp*.2,4);
+      const px=minx+r()*Math.max(0,rx-minx);
+      l.push({x:lado?px:w-px,y:H*(.34+r()*.62)+i*0,Lp});
+    }
+    l.sort((a,b)=>a.y-b.y);
+    l.forEach(o=>{haste(c,o.x,o.y,H,r,Math.max(2,o.Lp*.035));
+      c.shadowColor='rgba(255,30,55,.6)';c.shadowBlur=o.Lp*.25;flor(c,o.x,o.y,o.Lp,r,np,ns);c.shadowBlur=0});
+  });
+}
+requestAnimationFrame(()=>setTimeout(desenhaTudo,0));
+(function(){let lw=innerWidth,lh=innerHeight,tm;
+  addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(()=>{
+    if(innerWidth!==lw||Math.abs(innerHeight-lh)>160){lw=innerWidth;lh=innerHeight;desenhaTudo()}},250)})})();
+
+/* ===== PÉTALAS CAINDO + VAGA-LUMES (sprites pré-desenhados, sem sombra em tempo real) ===== */
+(function(){
+  if(calmo)return;
+  const c=$('fx'),x=c.getContext('2d');let w,h;
   function tam(){w=c.width=innerWidth;h=c.height=innerHeight}tam();addEventListener('resize',tam);
-  const cores=['#d66a6a','#b3222f','#f0b4b4','#d4263a'],pick=()=>cores[Math.random()*4|0];
-  const motes=Array.from({length:26},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:1.5+Math.random()*2,
-    v:10+Math.random()*24,o:Math.random()*30,f:.5+Math.random()*1.4,p:Math.random()*6.28,c:pick()}));
+  const sp=document.createElement('canvas');sp.width=28;sp.height=14;
+  {const s=sp.getContext('2d'),g=s.createLinearGradient(0,0,28,0);g.addColorStop(0,'#5a0712');g.addColorStop(.6,'#d4263a');g.addColorStop(1,'#ff6a78');
+   s.fillStyle=g;s.beginPath();s.ellipse(14,7,13,4.5,0,0,TAU);s.fill()}
+  const gl=document.createElement('canvas');gl.width=gl.height=24;
+  {const s=gl.getContext('2d'),g=s.createRadialGradient(12,12,0,12,12,12);
+   g.addColorStop(0,'rgba(255,200,200,1)');g.addColorStop(.25,'rgba(255,60,80,.7)');g.addColorStop(1,'rgba(255,40,60,0)');
+   s.fillStyle=g;s.fillRect(0,0,24,24)}
+  const NP=toque?7:20,NG=toque?6:16;
+  const pet=Array.from({length:NP},()=>nova(true));
+  const vag=Array.from({length:NG},()=>({x:Math.random()*innerWidth,y:innerHeight*(.4+Math.random()*.6),f:.4+Math.random()*.9,p:Math.random()*6.28,o:20+Math.random()*40,v:6+Math.random()*10,s:.5+Math.random()*.7}));
+  function nova(ini){return{x:Math.random()*innerWidth,y:ini?Math.random()*innerHeight:-20,v:20+Math.random()*30,s:.5+Math.random()*.6,r:Math.random()*6.28,vr:(Math.random()-.5)*2.2,f:.6+Math.random()*1.1,p:Math.random()*6.28,o:20+Math.random()*30}}
   const ps=[];let u=0;
+  const sel=['#d66a6a','#b3222f','#f0b4b4','#d4263a'];
   function loop(ms){
-    if(!calmo)requestAnimationFrame(loop);
+    requestAnimationFrame(loop);
+    if(ms-u<(toque?33:16))return;
     const dt=Math.min((ms-u)/1000,.05);u=ms;const t=ms/1000;
     x.clearRect(0,0,w,h);
-    motes.forEach(m=>{
-      m.y-=m.v*dt;if(m.y<-10){m.y=h+10;m.x=Math.random()*w}
-      x.globalAlpha=.2+.5*(.5+.5*Math.sin(t*2*m.f+m.p));x.fillStyle=m.c;
-      x.fillRect(m.x+Math.sin(t*m.f+m.p)*m.o,m.y,m.s,m.s);
+    x.globalAlpha=.85;
+    pet.forEach(q=>{
+      q.y+=q.v*dt;q.r+=q.vr*dt;if(q.y>h+20)Object.assign(q,nova(false));
+      x.save();x.translate(q.x+Math.sin(t*q.f+q.p)*q.o,q.y);x.rotate(q.r);
+      x.scale(q.s,q.s*(.3+.7*Math.abs(Math.sin(t*q.f*2+q.p))));x.drawImage(sp,-14,-7);x.restore();
+    });
+    vag.forEach(m=>{
+      m.y-=m.v*dt;if(m.y<-20){m.y=h+20;m.x=Math.random()*w}
+      x.globalAlpha=.2+.8*(.5+.5*Math.sin(t*2*m.f+m.p));
+      const px=m.x+Math.sin(t*m.f+m.p)*m.o,s=24*m.s;x.drawImage(gl,px-s/2,m.y-s/2,s,s);
     });
     for(let i=ps.length-1;i>=0;i--){
       const p=ps[i];p.l+=dt;if(p.l>p.m){ps.splice(i,1);continue}
@@ -254,12 +316,14 @@ if(!toque){(function(){
     x.globalAlpha=1;
   }
   requestAnimationFrame(loop);
-  addEventListener('pointerdown',e=>{if(calmo)return;
-    for(let i=0;i<18;i++){const a=Math.random()*TAU,v=60+Math.random()*160;
-      ps.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*v,vy:Math.sin(a)*v,s:3,l:0,m:.7,c:pick()})}});
-})()}
+  addEventListener('pointerdown',e=>{
+    const n=toque?8:18;
+    for(let i=0;i<n;i++){const a=Math.random()*TAU,v=60+Math.random()*150;
+      ps.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*v,vy:Math.sin(a)*v,s:3,l:0,m:.7,c:sel[Math.random()*4|0]})}
+  },{passive:true});
+})();
 
-/* ===== ONDA NO CLIQUE ===== */
+/* onda no clique (PC) */
 if(!toque)document.querySelectorAll('.links a').forEach(a=>{
   a.addEventListener('pointerdown',e=>{
     const b=a.getBoundingClientRect(),o=document.createElement('span');
@@ -269,7 +333,7 @@ if(!toque)document.querySelectorAll('.links a').forEach(a=>{
 });
 
 /* fundo.jpg opcional */
-(function(){const im=new Image();im.onload=function(){const f=document.getElementById('fundo');
+(function(){const im=new Image();im.onload=function(){const f=$('fundo');
   f.style.backgroundImage='url(fundo.jpg)';f.classList.add('foto')};im.src='fundo.jpg'})();
 </script>
 </body>
